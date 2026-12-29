@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>双册 · Homebox 迁移复核</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="sheet.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="review.js"></script>
+<script defer src="sample.js"></script>
+<script defer src="display.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8z M14 3v5h5M8 12h8m-8 4h5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-5"/></symbol>
+<symbol id="about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="frame mast">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#214da1" rx="11"/><path d="M8 10h6l6 3v21l-6-3H8z" fill="#b7d6ff"/><path d="M34 8h-6l-6 3v21l6-3h6z" fill="white"/><path d="M12 16h4m-4 5h4m10-6h5m-5 5h5" stroke="#2451a1" stroke-width="1.6"/></svg>
+    双册 <span>Homebox</span>
+  </div>
+  <div class="actions"><span class="offline"><svg><use href="#shield"/></svg>仅本机处理</span><button class="ghost" id="guide"><svg><use href="#about"/></svg>使用说明</button></div>
+</div></header>
+<main class="frame">
+  <section class="intro">
+    <div><div class="row"><h1 id="heading">库存迁移复核</h1><span class="demo" id="demo">模拟示例</span></div>
+    <p id="overview" aria-live="polite"></p></div>
+    <div class="actions"><button id="open"><svg><use href="#up"/></svg>选择文件</button><button class="primary" id="share"><svg><use href="#down"/></svg>导出与进度</button></div>
+  </section>
+  <div class="board">
+    <div class="files">
+      <span class="from"><i>A</i><b id="sourceName"></b><span id="sourceRows"></span></span>
+      <span id="direction" aria-hidden="true">⟶</span>
+      <span id="second"><i>B</i><b id="targetName"></b><span id="targetRows"></span></span>
+      <button class="text" id="schemaButton">核对范围</button>
+    </div>
+    <nav id="stats" aria-label="按核对结果筛选"></nav>
+  </div>
+  <div id="alert" class="warning" role="status" hidden></div>
+  <div class="work">
+    <section class="list" id="list" aria-label="引用分组">
+      <div class="tools">
+        <div class="search"><svg><use href="#find"/></svg><input id="search" type="search" placeholder="查名称、引用号或备注" aria-label="查名称、引用号或备注" maxlength="200"></div>
+        <select id="filter" aria-label="复核状态"><option value="all">全部进度</option><option value="todo">待核对</option><option value="follow">需跟进</option><option value="seen">已看过</option><option value="risk">有提醒</option></select>
+      </div>
+      <div class="listbar"><b id="shown" aria-live="polite"></b><button id="reset" class="text">清除筛选</button></div>
+      <div id="rows"></div>
+      <nav class="pager" id="pager" aria-label="分页"><button id="prevPage">上一页</button><span id="page"></span><button id="nextPage">下一页</button></nav>
+    </section>
+    <section class="detail" id="detail" tabindex="-1" aria-label="分组详情">
+      <div class="detailHead">
+        <div class="grow"><div class="row"><h2 id="title"></h2><span id="badge"></span></div><p id="subtitle"></p></div>
+        <div class="stepper"><button class="icon" id="previous" aria-label="上一组"><svg><use href="#back"/></svg></button><span id="position"></span><button class="icon" id="next" aria-label="下一组"><svg><use href="#chevron"/></svg></button></div>
+      </div>
+      <div id="notes"></div>
+      <div class="detailNav"><strong id="fieldCount"></strong><div class="options">
+        <label><input type="checkbox" id="escaped">显示转义</label>
+        <button id="more" class="text">全部列</button>
+      </div></div>
+      <div id="diff"></div>
+      <div id="review">
+        <div class="row decision"><strong>复核意见</strong><div id="state"><button data-mark="todo">待核对</button><button data-mark="follow">需跟进</button><button data-mark="seen">已看过</button></div></div>
+        <textarea id="memo" rows="2" placeholder="记下疑点或处理结果，例：回到原库核对父级" aria-label="复核备注" maxlength="400"></textarea>
+        <div class="under"><span id="progress"></span><button class="text" id="toList">返回列表 ↑</button></div>
+      </div>
+      <p id="blank" class="empty" hidden>当前范围内没有匹配的分组。</p>
+    </section>
+  </div>
+  <footer><span>双册 1.0.0　·　只核对导出的字段，无法确认整库恢复或导入成功。</span><button class="text" id="clear">清空本页</button></footer>
+</main>
+<dialog id="loadBox" aria-labelledby="loadTitle">
+  <div class="modalHead"><h2 id="loadTitle">选择本地导出表</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p>先选源表检查引用。若再选目标表，会按 <code>HB.import_ref</code> 逐字配对。仅支持 UTF-8 编码，每份最多 8 MiB。</p>
+  <div id="slots"></div>
+  <div class="row"><button class="text" id="swap">交换两表</button><span class="muted">原文件不会被修改</span></div>
+  <div id="replaceWarning" class="warning" hidden><label><input type="checkbox" id="discard">同意替换当前进度，已自行保存需要的意见</label></div>
+  <p id="loadError" role="alert" class="error"></p>
+  <div class="bottom"><button class="text" id="sample">使用模拟示例</button><button class="primary" id="apply">开始核对</button></div>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <div class="modalHead"><h2 id="shareTitle">导出与进度</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p id="coverage"></p>
+  <div class="export"><div><strong>逐行清单 · CSV</strong><p>两侧原始记录各占一行，含引用号、名称、父级、结果和意见。导入电子表格时把编号和差额列设为文本。</p></div><button id="csv">导出清单</button></div>
+  <div class="export"><div><strong>复核进度 · JSON</strong><p>只含校验值、分组序号和人工意见。另行保管原文件，关闭页面前请确认下载成功。</p></div><button id="save">导出进度</button></div>
+  <div class="export"><div><strong>继续复核</strong><p>先按原顺序打开相同的表，再合并进度。有不同意见的分组会阻止整份合并。</p></div><button id="restore">读入进度</button></div>
+  <input type="file" id="restoreFile" accept=".json" hidden>
+  <div class="warning">名称、引用号和备注可能包含个人信息。请仅交给有权查看的人。</div>
+  <p id="shareStatus" role="status"></p>
+  <button class="text" id="savedHere" hidden>已确认进度文件保存成功，不再提醒本次修改</button>
+</dialog>
+<dialog id="guideBox" aria-labelledby="guideTitle">
+  <div class="modalHead"><h2 id="guideTitle">怎么核对</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <h3>01　先看源表</h3><p>导出前先备份。在 Homebox 源端检查引用号，必要时使用 Ensure Import Refs 再导出。两边各自补号会破坏对应关系。打开单份 CSV 或 TSV 即可查看空号、重号和父级问题。</p>
+  <h3>02　再查目标表</h3><p>选择准备写入的源表和操作后导出的目标表。保留前导零，区分大小写。重复号整组隔离，无效号逐行单列。名称、地址、资产号都不用于配对。表中单独出现的引用不能证明实物丢失或新增。</p>
+  <h3>03　逐组核实</h3><p>同名自定义字段忽略空值和排列，核对出现次数。数量按十进制比较，其余文本按原文。行号指一条记录的起始行，列号从 1 数起。网址只提示行类型，不访问链接。部分导出可能不含父级。</p>
+  <h3>04　留存意见</h3><p>「导出与进度」可保存清单和进度单。页面不会自动保存。即使共列完全相同，也不能证明导入成功、附件完整或导出时没有遗漏。</p>
+</dialog>
+<dialog id="schemaBox" aria-labelledby="schemaTitle">
+  <div class="modalHead"><h2 id="schemaTitle">核对范围</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p id="schemaIntro"></p><div id="schema"></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle">
+  <div class="modalHead"><h2 id="confirmTitle">清空本页内容？</h2></div>
+  <p>表格与所有复核意见都会从本页移除。原文件和已下载的文件不受影响。</p>
+  <div class="bottom"><button data-close>取消</button><button class="primary" id="erase">确认清空</button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5/A396dS9BaqsJb4+WY0DSMnNTdHVJdt7urM8UOEqm0=' 'sha256-/LM1CAEVbzDlkcogVL81WtrYIOct3vp1z0/rkchaMKQ=' 'sha256-dA8uAj7PLeQmNMg3wbCMzr4VTYbk12AZdyKXN52Xl6s=' 'sha256-QSKaabLsuwxvxqNz154sg3NdndcQbM42qXLN5gvidFM=' 'sha256-u8lLODiNliMkriqv1H8/782xFT+8MJu1/isWDbeEJGc=' 'sha256-kaX8P6KD8Vw6KJGFRFRiWCSnD41AjaS5zXdLPrQHyyw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>双册 · Homebox 迁移复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152747;--soft:#5c6b83;--blue:#214da1;--line:#dce2eb;--tint:#edf3ff;--amber:#935009;--teal:#0b6a61;--rose:#a53d3e;--bg:#f3f5f9}
+body{margin:0;background:var(--bg);font:14px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.32;letter-spacing:.02em}h2{font-size:22px;line-height:1.45}h3{font-size:15px;margin:20px 0 6px}
+button,input,textarea,select{font:inherit;color:inherit}button,label,select,input[type=checkbox],summary{cursor:pointer}
+button,select,textarea,.search{border:1px solid #ccd5e3;border-radius:8px;background:white}
+button{font-weight:550;padding:8px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:hover:not(:disabled),select:hover{border-color:#8fa9ce;color:var(--blue);background:#f5f8ff}
+button:disabled,select:disabled{opacity:.48;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover:not(:disabled){background:#173d86;color:white}
+button.ghost,button.icon,button.text{background:transparent;border-color:transparent}
+button.text{color:var(--blue);padding:3px 5px;font-size:13px}button.icon{width:32px;height:32px;padding:0;border-radius:6px}button.ghost{padding:6px 10px}
+:is(button,select,summary,textarea,input,[tabindex="0"]):focus-visible,.search:focus-within{outline:3px solid #df913b;outline-offset:2px}
+select{padding:7px 8px;font-size:13px}input[type=checkbox]{accent-color:var(--blue);vertical-align:-2px;margin:0 5px 0 0;width:15px;height:15px}
+textarea{display:block;margin:11px 0 5px;width:100%;padding:10px 12px;resize:vertical;font-size:14px;min-height:65px;max-height:270px}
+input::placeholder,textarea::placeholder{color:#6c7990}
+svg:not(.brand svg){width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.symbols{position:absolute;overflow:hidden;width:0;height:0}
+code,.ref,.origin,.stepper span{font:13px/1.55 Consolas,"SFMono-Regular",monospace}
+[hidden]{display:none!important}.grow{flex:1;min-width:0}
+.frame{width:min(1280px,92%);margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.mast,.brand,.row,.intro,.actions,.offline,.files,.files>span,.tools,.search,.listbar,.pager,.detailHead,.stepper,.detailNav,.options,.under,footer,.modalHead,.bottom,.export,.slotHeader,.person{display:flex;align-items:center;gap:10px}
+.mast,.intro,.listbar,.pager,.detailNav,.under,footer,.modalHead,.bottom,.export,.decision,.slotHeader{justify-content:space-between}
+.mast{min-height:65px}.brand{font-weight:720;font-size:21px;white-space:nowrap}.brand svg{width:35px;height:35px}
+.brand span{border-left:1px solid var(--line);padding-left:13px;color:var(--soft);font:500 15px/1.35 "Segoe UI",sans-serif;letter-spacing:.03em}
+.offline{font-size:13px;color:var(--teal);gap:5px;padding-right:14px;border-right:1px solid var(--line)}
+.mast .ghost{color:var(--soft);font-size:13px}.intro{margin:24px 0 19px;gap:16px;flex-wrap:wrap}.intro p,.muted,.detailHead p,footer,.listbar,.under,.detailNav label,.pager{font-size:13px;color:var(--soft)}
+.intro p,.detailHead p{margin-top:5px;overflow-wrap:anywhere}
+.demo{font-size:12px;color:#7b500b;background:#fff3d6;border:1px solid #efdbab;border-radius:5px;padding:1px 8px;white-space:nowrap}
+.board,.list,.detail{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 7px #192f5204;min-width:0}
+.files{gap:19px;padding:13px 23px;border-bottom:1px solid #e6eaf0;color:var(--soft);font-size:13px}
+.files>span{min-width:0;gap:9px}.files b{font-weight:600;color:#344965;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.files i,.letter{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:5px;background:var(--tint);font:700 12px/1 Consolas,monospace;color:var(--blue)}
+.files #second i,.letter.b{background:#e2f5ef;color:var(--teal)}
+.files span span{flex:none}.files button{margin-left:auto}.files #direction{font-size:20px;color:#8997ab}
+#stats{display:flex;gap:6px;padding:10px 12px}
+.stat{flex:1;position:relative;gap:0;padding:9px 16px;justify-content:space-between;min-width:0;border-color:transparent}
+.stat:after{position:absolute;right:-5px;width:1px;height:57%;background:#e4e8f0;content:""}.stat:last-child:after,.stat[aria-pressed=true]:after{display:none}
+.stat b{font:630 24px/1.3 "Segoe UI",sans-serif;letter-spacing:-.02em}.stat span{display:flex;align-items:center;gap:8px;font-size:13px}
+.stat[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:#c2d5f7}
+.stat span:before{content:"";width:8px;height:8px;border-radius:3px;background:var(--flag,#2858ab)}
+.changed{--flag:#cb6a14;--fg:#90450b;--chip:#fff1df}.left{--flag:#c55359;--fg:#a23a3c;--chip:#ffecee}
+.right{--flag:#417bc8;--fg:#265ca4;--chip:#ecf3ff}.attention,.duplicate,.incompatible,.bad,.limited{--flag:#8462c1;--fg:#694498;--chip:#f4edff}
+.same,.ready{--flag:#278178;--fg:#136d5f;--chip:#e5f5ef}
+.work{display:grid;grid-template-columns:minmax(340px,33.4%) minmax(0,1fr);gap:17px;margin-top:17px;align-items:start}
+.list{overflow:hidden}.tools{padding:17px 17px 10px}.search{flex:1;padding:7px 10px;gap:7px;color:var(--soft);min-width:0}
+.search input{border:0;outline:0!important;background:none;font-size:13px;min-width:0;width:100%;color:var(--ink);padding:0}
+.listbar{padding:0 18px 9px 19px}.listbar b{font-weight:500}.listbar .text{font-size:12px}
+.record{position:relative;display:flex;width:100%;gap:10px;justify-content:space-between;white-space:normal;text-align:left;padding:12px 18px;border:none;border-top:1px solid #ebeff5;border-radius:0}
+.record[aria-current=true]{background:#eef4ff;box-shadow:inset 4px 0 #2d5eb3;color:#163e83}
+.record:focus-visible{outline-offset:-3px}.record .grow{overflow:hidden}
+.record .name,.ref{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record .name{font-weight:600;font-size:15px}.ref{color:var(--soft);font-size:12px;margin-top:1px}.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--fg);font:550 12px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;white-space:nowrap}
+.flag{font-size:12px;color:var(--amber);margin-left:6px}.pager{padding:11px 16px;border-top:1px solid var(--line)}.pager button{font-size:12px;padding:4px 9px}
+.detail{padding:23px 25px 20px;outline:none}.detailHead{align-items:flex-start;justify-content:space-between;gap:13px}.detailHead h2,.modalHead h2{overflow-wrap:anywhere;min-width:0}
+.detailHead .row,.decision,.bottom,.slotHeader{flex-wrap:wrap}.stepper{gap:6px;color:#455979;margin-top:1px}.stepper .icon{border-color:var(--line)}
+.warning,.info{background:#fff6e7;color:#784509;border:1px solid #f2dcb9;border-radius:8px;font-size:13px;line-height:1.65;padding:10px 13px;overflow-wrap:anywhere;margin-top:16px}
+.info{background:#f2f6ff;color:#355485;border-color:#d6e1fa}
+.detailNav{margin:19px 0 10px;gap:7px;flex-wrap:wrap}.options{gap:15px;flex-wrap:wrap}.options label{white-space:nowrap}
+.table{border:1px solid var(--line);overflow:hidden;border-radius:9px}
+.cells{display:grid;grid-template-columns:26% 37% 37%;overflow-wrap:anywhere}.cells.single{grid-template-columns:38% 62%}
+.cells+.cells{border-top:1px solid #e6ebf1}.cells>div{padding:10px 14px;min-width:0;max-height:280px;overflow:auto}
+.cells>div+div{border-left:1px solid #e6ebf1}
+.cells.head{font-weight:600;color:#51627e;background:#f5f7fa;font-size:13px}.cells.head>div{padding-block:9px}
+.cells .field{font-weight:600}.cells .field code,.origin{font-weight:400;display:block;font-size:11.5px;color:#60708a;line-height:1.55;margin-top:2px}
+.value{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere;line-height:1.62}
+.value+.value{border-top:1px dotted var(--line);margin-top:6px;padding-top:6px}.cells.different>div:nth-child(2){background:#fff9f3}.cells.different>div:nth-child(3){background:#f3f8ff}
+.cells.different .field{color:#84430b}.delta{font-size:12px;font-weight:600;margin-left:9px;color:var(--blue);display:inline-block}
+.unavailable{color:#62738b;font-size:13px}.person{gap:9px;overflow-wrap:anywhere;flex-wrap:wrap}.person+.person{border-top:1px solid var(--line)}
+.count{padding:0 6px;background:#ffeaca;color:#874811;border-radius:4px}
+.value .count{vertical-align:1px}
+details{border:1px solid var(--line);border-radius:8px;margin-top:8px;min-width:0}details .table{border:none;border-radius:0 0 7px 7px}
+summary{padding:11px 13px;overflow-wrap:anywhere}details[open] summary{background:#f3f6fc;border-radius:7px 7px 0 0}
+#review{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+#state{display:inline-flex;padding:3px;gap:3px;background:#f1f4f8;border-radius:8px}
+#state button{color:var(--soft);font-size:13px;background:none;font-weight:500;border:1px solid transparent;padding:4px 13px;border-radius:6px}
+#state [aria-pressed=true]{background:white;color:var(--blue);border-color:#dbe3f0;box-shadow:0 1px 3px #23344c10}
+.under{font-size:12px}.under button{display:none}.empty{color:var(--soft);padding:36px 14px;text-align:center}
+footer{margin:18px 0 35px;font-size:12px}.error{color:var(--rose)}
+dialog{border:1px solid var(--line);border-radius:16px;color:inherit;width:min(580px,94%);max-height:91dvh;padding:24px 26px;box-shadow:0 26px 70px #172d5130}
+dialog::backdrop{background:#14274666;backdrop-filter:blur(2px)}
+dialog h2{font-size:21px}dialog p{font-size:14px;color:#51637d;overflow-wrap:anywhere;line-height:1.8;margin-top:7px}
+dialog p.error{color:var(--rose)}dialog .row{justify-content:space-between;flex-wrap:wrap}
+.bottom{padding-top:18px;margin-top:12px;border-top:1px solid var(--line)}
+.export{gap:18px;border-top:1px solid var(--line);padding:16px 0 3px;margin-top:14px}
+.export p,.export button{font-size:13px}.export button{padding:7px 10px}
+#savedHere{white-space:normal;text-align:left;margin-top:5px}
+.slot{background:#f6f8fc;border:1px solid #dbe2ed;border-radius:9px;margin:12px 0;padding:13px 16px}.slot input{max-width:100%;min-width:0;font-size:13px}
+.slot .row{margin-top:12px}.slot select{padding-block:3px}.slot p{font-size:13px}
+#schema{margin-top:15px}#schema .cells{grid-template-columns:42% 29% 29%;font-size:13px}#schema .cells>div{padding:7px 10px}
+@media(max-width:1120px){
+  .frame{width:95%}.stat{padding:9px 10px}.work{gap:12px;grid-template-columns:330px minmax(0,1fr)}
+  .detail{padding:18px}.cells>div{padding:10px}.files{gap:11px;padding:11px 16px}.files b{max-width:25vw}.stat b{font-size:21px}
+}
+@media(max-width:900px){
+  .stat{flex-wrap:wrap;justify-content:center;gap:4px 9px}.stat span{font-size:12px;gap:5px}.stat b{font-size:18px}
+  .work{grid-template-columns:minmax(0,1fr)}#rows{max-height:300px;overflow:auto;border-top:1px solid var(--line)}
+  .record{padding:9px 16px}.under button{display:inline-flex}.intro{margin:19px 0 14px}
+  .detail{scroll-margin-top:10px}.files{flex-wrap:wrap}.intro h1{font-size:25px}.tools{padding:12px 14px 7px}
+}
+@media(max-width:640px){
+  .frame{width:94%}.mast{min-height:55px}.brand{font-size:18px;gap:7px}.brand svg{width:31px;height:31px}.brand span{font-size:13px;padding-left:8px}
+  .offline{display:none}.mast .ghost{padding:6px 0}.intro{gap:11px}.intro .actions{width:100%}.intro button{flex:1}
+  #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}
+  .stat{padding:5px 4px;gap:3px 7px}.stat span:before{height:6px;width:6px}.stat:after{display:none}
+  .files{padding:9px 12px;gap:5px}.files #direction{display:none}.files b{max-width:43vw}.files>span{flex:1 0 73%;gap:6px}
+  .files .text{padding:1px}.work{margin-top:10px;gap:10px}#rows{max-height:226px}.detail{padding:14px}
+  .detailHead{flex-wrap:wrap}.detailHead .grow{flex:1 1 55%}.detailHead h2{font-size:19px}
+  .stepper{gap:2px}.stepper .icon{width:28px;height:28px}.stepper span{font-size:12px}
+  .listbar{padding:0 14px 5px}.options{gap:7px}.detailNav{margin:14px 0 6px}.detailNav label,.detailNav button{font-size:12px}
+  .cells{grid-template-columns:29% 35.5% 35.5%;font-size:13px}.cells>div{padding:8px 6px}.cells .field code,.origin{font-size:10.5px}
+  .cells .delta{margin:1px 0 0 4px}#state button{font-size:12px;padding:4px 8px}
+  .warning,.info{font-size:12.5px;padding:9px 11px;margin-top:11px}
+  dialog{padding:16px}.slot{padding:10px}.slot input{max-width:100%;width:100%}.export{gap:10px}
+  footer{align-items:flex-start;gap:4px}.review .row{flex-wrap:wrap}.under{gap:4px}
+}
+@media(max-width:360px){
+  .stat span:before{display:none}.stat{padding-inline:0}.tools{padding-inline:10px}.detailHead .grow{flex-basis:100%}
+  .decision strong{width:100%}.slot .row{flex-wrap:wrap}
+}
+
+</style>
+
+
+
+
+
+
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8z M14 3v5h5M8 12h8m-8 4h5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-5"/></symbol>
+<symbol id="about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="frame mast">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#214da1" rx="11"/><path d="M8 10h6l6 3v21l-6-3H8z" fill="#b7d6ff"/><path d="M34 8h-6l-6 3v21l6-3h6z" fill="white"/><path d="M12 16h4m-4 5h4m10-6h5m-5 5h5" stroke="#2451a1" stroke-width="1.6"/></svg>
+    双册 <span>Homebox</span>
+  </div>
+  <div class="actions"><span class="offline"><svg><use href="#shield"/></svg>仅本机处理</span><button class="ghost" id="guide"><svg><use href="#about"/></svg>使用说明</button></div>
+</div></header>
+<main class="frame">
+  <section class="intro">
+    <div><div class="row"><h1 id="heading">库存迁移复核</h1><span class="demo" id="demo">模拟示例</span></div>
+    <p id="overview" aria-live="polite"></p></div>
+    <div class="actions"><button id="open"><svg><use href="#up"/></svg>选择文件</button><button class="primary" id="share"><svg><use href="#down"/></svg>导出与进度</button></div>
+  </section>
+  <div class="board">
+    <div class="files">
+      <span class="from"><i>A</i><b id="sourceName"></b><span id="sourceRows"></span></span>
+      <span id="direction" aria-hidden="true">⟶</span>
+      <span id="second"><i>B</i><b id="targetName"></b><span id="targetRows"></span></span>
+      <button class="text" id="schemaButton">核对范围</button>
+    </div>
+    <nav id="stats" aria-label="按核对结果筛选"></nav>
+  </div>
+  <div id="alert" class="warning" role="status" hidden></div>
+  <div class="work">
+    <section class="list" id="list" aria-label="引用分组">
+      <div class="tools">
+        <div class="search"><svg><use href="#find"/></svg><input id="search" type="search" placeholder="查名称、引用号或备注" aria-label="查名称、引用号或备注" maxlength="200"></div>
+        <select id="filter" aria-label="复核状态"><option value="all">全部进度</option><option value="todo">待核对</option><option value="follow">需跟进</option><option value="seen">已看过</option><option value="risk">有提醒</option></select>
+      </div>
+      <div class="listbar"><b id="shown" aria-live="polite"></b><button id="reset" class="text">清除筛选</button></div>
+      <div id="rows"></div>
+      <nav class="pager" id="pager" aria-label="分页"><button id="prevPage">上一页</button><span id="page"></span><button id="nextPage">下一页</button></nav>
+    </section>
+    <section class="detail" id="detail" tabindex="-1" aria-label="分组详情">
+      <div class="detailHead">
+        <div class="grow"><div class="row"><h2 id="title"></h2><span id="badge"></span></div><p id="subtitle"></p></div>
+        <div class="stepper"><button class="icon" id="previous" aria-label="上一组"><svg><use href="#back"/></svg></button><span id="position"></span><button class="icon" id="next" aria-label="下一组"><svg><use href="#chevron"/></svg></button></div>
+      </div>
+      <div id="notes"></div>
+      <div class="detailNav"><strong id="fieldCount"></strong><div class="options">
+        <label><input type="checkbox" id="escaped">显示转义</label>
+        <button id="more" class="text">全部列</button>
+      </div></div>
+      <div id="diff"></div>
+      <div id="review">
+        <div class="row decision"><strong>复核意见</strong><div id="state"><button data-mark="todo">待核对</button><button data-mark="follow">需跟进</button><button data-mark="seen">已看过</button></div></div>
+        <textarea id="memo" rows="2" placeholder="记下疑点或处理结果，例：回到原库核对父级" aria-label="复核备注" maxlength="400"></textarea>
+        <div class="under"><span id="progress"></span><button class="text" id="toList">返回列表 ↑</button></div>
+      </div>
+      <p id="blank" class="empty" hidden>当前范围内没有匹配的分组。</p>
+    </section>
+  </div>
+  <footer><span>双册 1.0.0　·　只核对导出的字段，无法确认整库恢复或导入成功。</span><button class="text" id="clear">清空本页</button></footer>
+</main>
+<dialog id="loadBox" aria-labelledby="loadTitle">
+  <div class="modalHead"><h2 id="loadTitle">选择本地导出表</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p>先选源表检查引用。若再选目标表，会按 <code>HB.import_ref</code> 逐字配对。仅支持 UTF-8 编码，每份最多 8 MiB。</p>
+  <div id="slots"></div>
+  <div class="row"><button class="text" id="swap">交换两表</button><span class="muted">原文件不会被修改</span></div>
+  <div id="replaceWarning" class="warning" hidden><label><input type="checkbox" id="discard">同意替换当前进度，已自行保存需要的意见</label></div>
+  <p id="loadError" role="alert" class="error"></p>
+  <div class="bottom"><button class="text" id="sample">使用模拟示例</button><button class="primary" id="apply">开始核对</button></div>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <div class="modalHead"><h2 id="shareTitle">导出与进度</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p id="coverage"></p>
+  <div class="export"><div><strong>逐行清单 · CSV</strong><p>两侧原始记录各占一行，含引用号、名称、父级、结果和意见。导入电子表格时把编号和差额列设为文本。</p></div><button id="csv">导出清单</button></div>
+  <div class="export"><div><strong>复核进度 · JSON</strong><p>只含校验值、分组序号和人工意见。另行保管原文件，关闭页面前请确认下载成功。</p></div><button id="save">导出进度</button></div>
+  <div class="export"><div><strong>继续复核</strong><p>先按原顺序打开相同的表，再合并进度。有不同意见的分组会阻止整份合并。</p></div><button id="restore">读入进度</button></div>
+  <input type="file" id="restoreFile" accept=".json" hidden>
+  <div class="warning">名称、引用号和备注可能包含个人信息。请仅交给有权查看的人。</div>
+  <p id="shareStatus" role="status"></p>
+  <button class="text" id="savedHere" hidden>已确认进度文件保存成功，不再提醒本次修改</button>
+</dialog>
+<dialog id="guideBox" aria-labelledby="guideTitle">
+  <div class="modalHead"><h2 id="guideTitle">怎么核对</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <h3>01　先看源表</h3><p>导出前先备份。在 Homebox 源端检查引用号，必要时使用 Ensure Import Refs 再导出。两边各自补号会破坏对应关系。打开单份 CSV 或 TSV 即可查看空号、重号和父级问题。</p>
+  <h3>02　再查目标表</h3><p>选择准备写入的源表和操作后导出的目标表。保留前导零，区分大小写。重复号整组隔离，无效号逐行单列。名称、地址、资产号都不用于配对。表中单独出现的引用不能证明实物丢失或新增。</p>
+  <h3>03　逐组核实</h3><p>同名自定义字段忽略空值和排列，核对出现次数。数量按十进制比较，其余文本按原文。行号指一条记录的起始行，列号从 1 数起。网址只提示行类型，不访问链接。部分导出可能不含父级。</p>
+  <h3>04　留存意见</h3><p>「导出与进度」可保存清单和进度单。页面不会自动保存。即使共列完全相同，也不能证明导入成功、附件完整或导出时没有遗漏。</p>
+</dialog>
+<dialog id="schemaBox" aria-labelledby="schemaTitle">
+  <div class="modalHead"><h2 id="schemaTitle">核对范围</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <p id="schemaIntro"></p><div id="schema"></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle">
+  <div class="modalHead"><h2 id="confirmTitle">清空本页内容？</h2></div>
+  <p>表格与所有复核意见都会从本页移除。原文件和已下载的文件不受影响。</p>
+  <div class="bottom"><button data-close>取消</button><button class="primary" id="erase">确认清空</button></div>
+</dialog>
+<script>
+(function () {
+  "use strict";
+
+  const MAX_BYTES = 8 * 1024 * 1024;
+  const MAX_ROWS = 10000;
+  const MAX_COLUMNS = 256;
+  const MAX_CELLS = 400000;
+  const MAX_HEADER = 160;
+  const MAX_VALUE = 65536;
+  const aliases = new Map([
+    ["HB.labels", "HB.tags"],
+    ["HB.purchase_time", "HB.purchase_date"],
+    ["HB.sold_time", "HB.sold_date"]
+  ]);
+
+  function limitBytes(size) {
+    if (size > MAX_BYTES) throw new Error("文件超过 8 MiB，请分表后重试");
+  }
+
+  function decode(bytes) {
+    if (!(bytes instanceof ArrayBuffer || ArrayBuffer.isView(bytes))) {
+      throw new Error("需要 UTF-8 文件字节");
+    }
+    limitBytes(bytes.byteLength);
+    // Leave the BOM for parse() so a doubled BOM cannot disappear silently.
+    try {
+      return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    } catch {
+      throw new Error("文件不是有效的 UTF-8，请另存为 UTF-8 后重试");
+    }
+  }
+
+  function fail(line, column, message) {
+    const where = column ? `第 ${line} 行第 ${column} 列` : `第 ${line} 行`;
+    throw new Error(`${where}：${message}`);
+  }
+
+  function indexHeaders(headers) {
+    const columns = new Map();
+    headers.forEach((name, index) => {
+      if (!name) fail(1, index + 1, "表头为空");
+      if (/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}\u2800]/u.test(name)) {
+        fail(1, index + 1, "表头含控制字符、格式字符或换行");
+      }
+      if (name.trim() !== name) fail(1, index + 1, "表头含首尾空白");
+      if (name === "HB.field.") fail(1, index + 1, "自定义列缺少字段名");
+      const key = aliases.get(name) ?? name;
+      const previous = columns.get(key);
+      if (!previous) columns.set(key, [index]);
+      else if (name.startsWith("HB.field.")) previous.push(index);
+      else {
+        const reason = headers[previous[0]] === name ? "表头重复" : "表头别名冲突";
+        fail(1, index + 1, `与第 ${previous[0] + 1} 列${reason}`);
+      }
+    });
+    if (!columns.has("HB.import_ref")) fail(1, 0, "缺少 HB.import_ref 表头，请检查大小写和分隔符");
+    return columns;
+  }
+
+  function parse(text, delimiter = "auto") {
+    if (typeof text !== "string") throw new Error("需要 UTF-8 表格文本");
+    limitBytes(text.length);
+    // At most three UTF-8 bytes per UTF-16 code unit.
+    if (text.length * 3 > MAX_BYTES) limitBytes(new TextEncoder().encode(text).length);
+    if (delimiter === "auto") {
+      // A valid header cannot contain a tab, even in quotes. TSV names can contain commas.
+      delimiter = /^[^\r\n\t]*\t/.test(text) ? "\t" : ",";
+    }
+    if (delimiter !== "," && delimiter !== "\t") throw new Error("分隔符仅支持自动、逗号或制表符");
+    let i = text.startsWith("\uFEFF") ? 1 : 0;
+    let line = 1;
+    let headers, columns;
+    const rows = [];
+
+    function newline() {
+      return text[i] === "\r" || text[i] === "\n";
+    }
+
+    function advanceLine() {
+      i += text[i] === "\r" && text[i + 1] === "\n" ? 2 : 1;
+      line++;
+    }
+
+    function readField(column) {
+      const firstLine = line;
+      const limit = headers ? MAX_VALUE : MAX_HEADER;
+      const quoted = text[i] === '"';
+      if (quoted) i++;
+      const start = i;
+      let escaped = 0;
+      while (true) {
+        if (i - start - escaped > limit) {
+          fail(firstLine, column, `${headers ? "单元格" : "表头"}超过 ${limit} 个 UTF-16 单位`);
+        }
+        if (i === text.length) {
+          if (quoted) fail(firstLine, column, "引号未闭合");
+          break;
+        }
+        if (!quoted && (text[i] === delimiter || newline())) break;
+        if (text[i] === '"') {
+          if (!quoted) fail(line, column, "未加引号的字段中出现引号");
+          if (text[i + 1] !== '"') break;
+          escaped++;
+          i += 2;
+        } else if (newline()) advanceLine();
+        else i++;
+      }
+      const raw = text.slice(start, i);
+      if (quoted) {
+        i++;
+        if (i < text.length && text[i] !== delimiter && !newline()) {
+          fail(line, column, "闭合引号后有多余字符");
+        }
+      }
+      if (/\p{Cs}/u.test(raw)) fail(firstLine, column, "含无效 Unicode 字符");
+      return escaped ? raw.replace(/""/g, '"') : raw;
+    }
+
+    while (i < text.length) {
+      if (rows.length >= MAX_ROWS) fail(line, 0, `数据超过 ${MAX_ROWS} 行`);
+      if (headers && (rows.length + 1) * headers.length > MAX_CELLS) {
+        fail(line, 0, `数据超过 ${MAX_CELLS} 个单元格`);
+      }
+      const firstLine = line;
+      const cells = [readField(1)];
+      while (text[i] === delimiter) {
+        if (cells.length >= MAX_COLUMNS) fail(line, cells.length + 1, `超过 ${MAX_COLUMNS} 列`);
+        i++;
+        cells.push(readField(cells.length + 1));
+      }
+      if (newline()) advanceLine();
+      if (!headers) {
+        headers = cells;
+        columns = indexHeaders(headers);
+      } else {
+        if (cells.length !== headers.length) {
+          fail(firstLine, 0, `列数不符，表头有 ${headers.length} 列，此行有 ${cells.length} 列`);
+        }
+        rows.push({ line: firstLine, cells });
+      }
+    }
+    if (!headers) fail(1, 0, "缺少表头");
+    return { headers, columns, rows, delimiter };
+  }
+
+  const api = Object.freeze({ parse, decode });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else globalThis.LedgerSheet = api;
+})();
+
+</script>
+<script>
+/* Compare exports, never the state or history of an upstream database. */
+(function (root) {
+  'use strict';
+  const REF='HB.import_ref', PARENT='HB.parent_import_ref', QTY='HB.quantity', URL='HB.url';
+  const labels=new Map([
+    [REF,'引用号'],[PARENT,'父级引用'],[QTY,'数量'],[URL,'实例地址'],
+    ['HB.location','位置'],['HB.name','名称'],['HB.asset_id','资产号'],['HB.archived','归档'],
+    ['HB.tags','标签'],['HB.model_number','型号'],['HB.serial_number','序列号'],
+    ['HB.notes','备注'],['HB.description','描述'],['HB.manufacturer','制造商'],
+    ['HB.insured','投保'],['HB.purchase_date','购买日期'],['HB.purchase_price','购买价格'],
+    ['HB.sold_date','售出日期'],['HB.purchase_from','购买渠道'],['HB.warranty_expires','保修截止']
+  ]);
+  const isField=key=>key.startsWith('HB.field.');
+  const label=key=>isField(key)?key.slice(9):labels.get(key)||key;
+  const kindName={item:'物品', location:'位置', unknown:'类型未识别'};
+  const names={bad:'无效引用',duplicate:'重复引用',incompatible:'类型冲突',left:'仅源表',right:'仅目标',
+    changed:'值有变化',same:'共列相同',limited:'范围不足',ready:'引用唯一'};
+  const at=(sheet,row,key)=>row && sheet.columns.has(key)?row.cells[sheet.columns.get(key)[0]]:undefined;
+  function refIssue(ref) {
+    if (!ref || !ref.trim()) return '未填引用号';
+    if (ref.trim()!==ref || /[\p{Cc}\p{Default_Ignorable_Code_Point}\p{Cf}\p{Zl}\p{Zp}\u2800]/u.test(ref))
+      return '引用号含首尾空白或不可见字符';
+    if (ref.length>200 || [...ref].length>100) return '引用号超过 100 个字符';
+    return '';
+  }
+  function kind(url) {
+    if(typeof url!=='string'||/[?#\s\\\p{Cc}]/u.test(url))return 'unknown';
+    const path=url.replace(/^(?:https?:)?\/\/[^/]+(?=\/)/i,'');
+    if(!/^\/(?!\/)/.test(path)||/\/\.{1,2}\//.test(path))return 'unknown';
+    const m=path.match(/\/(item|location)\/[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}\/?$/i);
+    return m?m[1].toLowerCase():'unknown';
+  }
+  // No conversion through a JS double. Homebox writes decimals without exponents.
+  function decimal(text) {
+    if (typeof text!=='string' || text.length>400 || !/^[+-]?\d+(?:\.\d+)?$/.test(text)) return null;
+    const [whole,frac='']=text.replace(/^[+-]/,'').split('.');
+    return {n:BigInt((text[0]==='-'?'-':'')+whole+frac), places:frac.length};
+  }
+  function delta(a,b) {
+    const left=decimal(a), right=decimal(b);
+    if(!left||!right)return null;
+    const places=Math.max(left.places,right.places);
+    const scale=x=>x.n * 10n**BigInt(places-x.places);
+    const value=scale(right)-scale(left);
+    if(value===0n)return '0';
+    const digits=(value<0n?-value:value).toString().padStart(places+1,'0');
+    const fraction=places?digits.slice(-places).replace(/0+$/,''):'';
+    return (value<0n?'-':'+')+(places?digits.slice(0,-places):digits)+(fraction?'.'+fraction:'');
+  }
+  function prepare(sheet) {
+    const byRef=new Map(), entries=[];
+    for(const row of sheet.rows){
+      const get=key=>at(sheet,row,key);
+      const ref=get(REF), problem=refIssue(ref), parent=get(PARENT)??'';
+      const entry={...row,ref,problem,parent,kind:kind(get(URL)),name:get('HB.name')||'',issues:[]};
+      if(problem)entry.issues.push({key:REF,note:problem});
+      if(!problem){
+        if(!byRef.has(ref))byRef.set(ref,[]);
+        byRef.get(ref).push(entry);
+      }
+      const quantity=get(QTY);
+      if(quantity!==undefined&&!decimal(quantity))entry.issues.push({key:QTY,note:'数量为空或不是可识别的小数'});
+      entries.push(entry);
+    }
+    const next=new Map();
+    for(const e of entries){
+      if(!e.problem&&byRef.get(e.ref).length>1)e.issues.push({key:REF,note:'同表中有多条相同引用'});
+      if(!e.parent)continue;
+      const target=byRef.get(e.parent);
+      let note='';
+      if(refIssue(e.parent))note='父级引用格式异常';
+      else if(!target)note='本表找不到父级，先确认导出范围';
+      else if(target.length!==1)note='父级有多个候选';
+      else if(e.ref===e.parent)note='父级指向自身';
+      else {
+        if(target[0].kind==='location')note='父级指向位置行，需核实类型';
+        if(!e.problem&&byRef.get(e.ref).length===1)next.set(e,target[0]);
+      }
+      if(note)e.issues.push({key:PARENT,note});
+    }
+    // A long parent chain must not exhaust the call stack.
+    const done=new Set();
+    for(const start of next.keys()){
+      if(done.has(start))continue;
+      let item=start;
+      const trace=[], path=new Map();
+      while(item&&!done.has(item)&&!path.has(item)){
+        path.set(item,trace.length); trace.push(item); item=next.get(item);
+      }
+      if(path.has(item)){
+        for(let i=path.get(item);i<trace.length;i++)trace[i].issues.push({key:PARENT,note:'父级引用成环'});
+      }
+      for(const e of trace)done.add(e);
+    }
+    return {sheet,entries,byRef};
+  }
+  function columns(left,right) {
+    const keys=new Set([...left.columns.keys(),...(right?right.columns.keys():[])]);
+    const list=[];
+    for(const key of keys){
+      const l=left.columns.get(key)||[], r=right?.columns.get(key)||[];
+      const common=!!right&&!!l.length&&!!r.length;
+      const content=key!==REF&&key!==URL;
+      list.push({key,l,r,common,content,custom:isField(key),title:label(key),
+        changedSchema:!!right&&(l.length!==r.length||left.headers[l[0]]!==right.headers[r[0]])});
+    }
+    return list;
+  }
+  function sameBag(a,b){
+    const counts=new Map();
+    for(const text of a)if(text!=='')counts.set(text,(counts.get(text)||0)+1);
+    for(const text of b){
+      if(text==='')continue;
+      const count=counts.get(text);
+      if(!count)return false;
+      if(count===1)counts.delete(text);else counts.set(text,count-1);
+    }
+    return counts.size===0;
+  }
+  function difference(field,l,r){
+    if(!field.common||!field.content||!l||!r)return null;
+    const a=l.cells[field.l[0]], b=r.cells[field.r[0]];
+    if(field.custom){
+      if(field.l.length===1&&field.r.length===1)return a!==b;
+      return !sameBag(field.l.map(i=>l.cells[i]),field.r.map(i=>r.cells[i]));
+    }
+    if(field.key===QTY&&a!==b)return delta(a,b)!=='0';
+    return a!==b;
+  }
+  function compare(source,target=null){
+    const left=prepare(source),right=target?prepare(target):null,fields=columns(source,target);
+    const common=fields.filter(f=>f.content&&f.common);
+    const partial=right?fields.filter(f=>f.content&&!f.common):[];
+    const groups=[],visited=new Set();
+    const counts=Object.fromEntries(Object.keys(names).map(key=>[key,0]));
+    let paired=0,flagged=0;
+    function account(e,isLeft) {
+      const ref=e.ref;
+      if(!e.problem&&visited.has(ref))return;
+      if(!e.problem)visited.add(ref);
+      const a=e.problem?(isLeft?[e]:[]):left.byRef.get(ref)||[];
+      const b=e.problem?(isLeft?[]:[e]):right?.byRef.get(ref)||[];
+      const l=a[0],r=b[0];
+      let status,changes=0,unverified=0;
+      if(e.problem)status='bad';
+      else if(a.length>1||b.length>1)status='duplicate';
+      else if(!right)status='ready';
+      else if(!r)status='left';
+      else if(!l)status='right';
+      else if(l.kind!=='unknown'&&r.kind!=='unknown'&&l.kind!==r.kind)status='incompatible';
+      else {
+        paired++;
+        for(const f of common)if(difference(f,l,r))changes++;
+        for(const f of partial){
+          if(f.l.some(i=>l.cells[i]!=='')||f.r.some(i=>r.cells[i]!==''))unverified++;
+        }
+        status=changes?'changed':(common.length?'same':'limited');
+      }
+      const risk=unverified>0||status==='incompatible'||a.some(x=>x.issues.length)||b.some(x=>x.issues.length);
+      if(risk)flagged++;
+      counts[status]++;
+      groups.push({id:groups.length,ref,a,b,status,changes,unverified,risk,name:l?.name||r?.name||''});
+    }
+    for(const entry of left.entries)account(entry,true);
+    if(right)for(const entry of right.entries)account(entry,false);
+    return {left,right,groups,counts,paired,flagged,fields,common};
+  }
+  function details(result,group){
+    const l=group.a[0],r=group.b[0];
+    if(group.a.length>1||group.b.length>1||group.status==='incompatible')return [];
+    function cells(row,indices){
+      return row?indices.map(i=>({value:row.cells[i],column:i+1,line:row.line})):[];
+    }
+    return result.fields.map(f=>{
+      const changed=difference(f,l,r);
+      return {...f,source:cells(l,f.l),target:cells(r,f.r),changed,
+        delta:f.key===QTY&&l&&r&&f.common?delta(l.cells[f.l[0]],r.cells[f.r[0]]):null};
+    });
+  }
+  const api={REF,PARENT,QTY,URL,kindName,names,label,refIssue,kind,delta,prepare,compare,details,sameBag};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.LedgerCompare=api;
+})(globalThis);
+
+</script>
+<script>
+/* Offline review decisions refer to ordered, exact input files. */
+(function(root){
+  'use strict';
+  const C=typeof module==='object'&&module.exports?require('./compare.js'):root.LedgerCompare;
+  const states=Object.freeze({todo:'待核对',follow:'需跟进',seen:'已看过'});
+  const FORMAT='twinledger-review-1';
+  const LIMIT=32*1024*1024;
+  const encoder=new TextEncoder();
+  function check(ok,note){if(!ok)throw Error(note);}
+  function valid(value){
+    return typeof value==='string'&&value.length<=400&&!/[\p{Cs}\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value);
+  }
+  async function fingerprint(text,delimiter){
+    check(typeof text==='string'&&(delimiter===','||delimiter==='\t'),'无法识别输入文件');
+    check(!!root.crypto?.subtle,'此浏览器不能核对原文件，请换用近期 Edge 或 Chrome');
+    const bytes=encoder.encode(delimiter+text);
+    const hash=await root.crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function validate(id,state,note,size){
+    check(Number.isSafeInteger(id)&&id>=0&&id<size,'进度单引用了不存在的分组');
+    check(typeof state==='string'&&Object.hasOwn(states,state),'进度单含未知复核状态');
+    check(valid(note),'备注限 400 个字符单位，不能含无效文本');
+  }
+  function edit(marks,id,state,note,size){
+    validate(id,state,note,size);
+    if(state==='todo'&&!note)marks.delete(id);
+    else marks.set(id,{state,note});
+  }
+  function ensurePair(pair){
+    const digest=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
+    check(digest(pair.source)&&(pair.target===null||digest(pair.target)),'原文件校验值无效');
+    check(Number.isSafeInteger(pair.size)&&pair.size>=0&&pair.size<=20000,'分组数量异常');
+  }
+  function write(pair,marks){
+    ensurePair(pair);
+    const data=[];
+    for(const [id,{state,note}] of marks){validate(id,state,note,pair.size);data.push([id,state,note]);}
+    data.sort((a,b)=>a[0]-b[0]);
+    const result=JSON.stringify([FORMAT,pair.source,pair.target,pair.size,data]);
+    check(encoder.encode(result).length<=LIMIT,'进度单过大，请缩短备注');
+    return result;
+  }
+  function merge(raw,pair,marks){
+    ensurePair(pair);
+    check(typeof raw==='string'&&raw.length<=LIMIT&&encoder.encode(raw).length<=LIMIT,'进度单不得超过 32 MiB');
+    let data;
+    try{data=JSON.parse(raw.replace(/^\uFEFF/,''));}catch{throw Error('进度单不是有效的 JSON');}
+    check(Array.isArray(data)&&data.length===5&&data[0]===FORMAT,'无法识别进度单格式');
+    check(data[1]===pair.source&&data[2]===pair.target&&data[3]===pair.size,'原文件内容、顺序或分隔符不符，未写入任何意见');
+    const list=data[4], seen=new Set(),out=new Map(marks);
+    check(Array.isArray(list)&&list.length<=pair.size,'进度单记录数异常');
+    for(const entry of list){
+      check(Array.isArray(entry)&&entry.length===3,'进度单记录格式异常');
+      const [id,state,note]=entry;
+      validate(id,state,note,pair.size);
+      check(!seen.has(id),'进度单中有重复分组');seen.add(id);
+      check(state!=='todo'||note!=='','进度单含空记录');
+      const old=out.get(id);
+      check(!old||(old.state===state&&old.note===note),'第 '+(id+1)+' 组与当前意见冲突，整份进度单未合并');
+      out.set(id,{state,note});
+    }
+    return out;
+  }
+  function quoted(value){
+    const text=String(value??'');
+    // Escape a leading apostrophe too, so "'=x" and "=x" cannot collapse.
+    const danger=/^[\s\p{C}]*['=+@\-\uFF1D\uFF0B\uFF0D\uFF20]/u.test(text)||/^[\t\r\n]/.test(text);
+    return '"'+(danger?"'":'')+text.replace(/"/g,'""')+'"';
+  }
+  function exportCSV(result,marks){
+    const parts=[];
+    let bytes=0;
+    function append(cells){
+      const line=cells.map(quoted).join(',')+'\r\n';
+      bytes+=encoder.encode(line).length;
+      check(bytes+3<=LIMIT,'清单超过 32 MiB，请先按完整引用组拆分输入');
+      parts.push(line);
+    }
+    append(['分组','结果','来源','记录起始行','引用号','名称','行类型提示','数量原文','父级引用','归档原文',
+      '变化字段数','数量差额（目标减源）','本行提醒','核对状态','备注','比对范围','有值但对侧缺列的字段数']);
+    const hasTarget=!!result.right;
+    const scope=hasTarget?(result.paired===0?'没有可配对的唯一引用':('共同内容列 '+result.common.length+
+      '，仅一侧有的内容列 '+result.fields.filter(x=>x.content&&!x.common).length)):'单表预检';
+    for(const group of result.groups){
+      const record=marks.get(group.id);
+      let change='';
+      if(['changed','same'].includes(group.status)){
+        const a=result.left.sheet.columns.get(C.QTY),b=result.right.sheet.columns.get(C.QTY);
+        if(a&&b)change=C.delta(group.a[0].cells[a[0]],group.b[0].cells[b[0]])??'无法计算';
+      }
+      for(const [rows,table,side] of [[group.a,result.left,'源表'],[group.b,result.right,'目标表']]){
+        for(const row of rows){
+          const get=key=>table.sheet.columns.has(key)?row.cells[table.sheet.columns.get(key)[0]]:'（无此列）';
+          append([group.id+1,C.names[group.status],side,row.line,row.ref,get('HB.name'),C.kindName[row.kind],
+            get(C.QTY),get(C.PARENT),get('HB.archived'),['same','changed'].includes(group.status)?group.changes:'',
+            change,row.issues.map(i=>i.note).join(' / '),states[record?.state??'todo'],record?.note??'',scope,
+            ['same','changed','limited'].includes(group.status)?group.unverified:'']);
+        }
+      }
+    }
+    return '\uFEFF'+parts.join('');
+  }
+  const api={states,fingerprint,valid,edit,write,merge,exportCSV,LIMIT};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.LedgerReview=api;
+})(globalThis);
+
+</script>
+<script>
+/* Fictional records. No originals are bundled. */
+(function(root){
+  'use strict';
+  const header='HB.import_ref,HB.name,HB.quantity,HB.parent_import_ref,HB.location,HB.archived,HB.asset_id,HB.field.颜色,HB.field.颜色';
+  const source=[
+    header,
+    '001,手冲杯组,3,BX-07,餐厅 / 边柜,false,014,赤陶,月白',
+    'BX-07,咖啡用具箱,1,,餐厅 / 边柜,false,009,灰蓝,',
+    'LT-14,黄铜台灯,1,,书房,false,042,金色,',
+    'SQ-08,方形坐垫,2,,客厅,false,025,云灰,云灰',
+    'BK-11,旅行手账,1,,书房,false,046,墨绿,杏黄',
+    '009,玻璃滤壶,1,BX-07,餐厅 / 边柜,false,015,,',
+    'GM-24,折叠椅,2,,储藏间,false,083,松绿,',
+    '118,复古相机,1,,书房,false,118,黑色,',
+    ',铜制书签,1,,书房,false,132,,'
+  ].join('\r\n');
+  const target=[
+    header,
+    'BK-11,旅行手账,1,,书房,false,046,杏黄,墨绿',
+    'BX-07,咖啡用具箱,1,,餐厅 / 边柜,false,009,灰蓝,',
+    '118,复古相机,1,,书房,false,118,黑色,',
+    '001,手冲杯组,2,BX-09,餐厅 / 边柜,false,014,,月白',
+    'SQ-08,方形坐垫,2,,客厅,false,025,,云灰',
+    'LT-14,黄铜台灯,1,,书房,true,042,金色,',
+    '009,玻璃滤壶,1.00,BX-07,餐厅 / 边柜,false,015,,',
+    'LT-15,黄铜台灯,1,,书房,false,042,金色,',
+    '118,相机皮套,1,,书房,false,119,棕色,'
+  ].join('\n');
+  const api={source,target};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.LedgerSample=api;
+})(globalThis);
+
+</script>
+<script>
+/* Render untrusted cell data as text only. */
+(function(root){
+  'use strict';
+  const {details,label,kindName,REF,URL,QTY,PARENT}=root.LedgerCompare;
+  function el(tag,cls='',text){
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text!==undefined)node.textContent=text;
+    return node;
+  }
+  const block=(cls,text)=>el('div',cls,text);
+  const span=(cls,text)=>el('span',cls,text);
+  function button(text,cls,run){
+    const b=el('button',cls,text);b.type='button';b.addEventListener('click',run);return b;
+  }
+  function showText(text,escape=false){
+    if(!text.length)return '（空值）';
+    const safe=s=>s.replace(/[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\u2800\u2028\u2029]/gu,
+      c=>!escape&&(c==='\n'||c==='\t')?c:'\\u{'+c.codePointAt(0).toString(16).toUpperCase()+'}');
+    if(escape)return safe(JSON.stringify(text)).replace(/[\p{M}\p{Zs}]/gu,
+      ch=>ch===' '?ch:'\\u{'+ch.codePointAt(0).toString(16).toUpperCase()+'}');
+    if(text.trim()!==text||text==='（空值）')return safe(JSON.stringify(text));
+    return safe(text);
+  }
+  function row(cls,values){
+    const r=block('cells '+cls);
+    for(const text of values)r.append(block('',text));
+    return r;
+  }
+  function fieldTitle(f){
+    const n=block('field',f.title);
+    if(f.title!==f.key)n.append(el('code','',f.key));
+    return n;
+  }
+  function excess(items,other){
+    const counts=new Map();
+    for(const {value} of items)if(value)counts.set(value,(counts.get(value)||0)+1);
+    for(const {value} of other)if(counts.has(value))counts.set(value,counts.get(value)-1);
+    return counts;
+  }
+  function addValues(items,escape,delta=null,against=null,side=''){
+    const node=block('');
+    const counts=against?excess(items,against):null;
+    if(!items.length)node.append(span('unavailable','无此列'));
+    for(const cell of items){
+      const v=block('value',showText(cell.value,escape));
+      if(delta!==null&&delta!=='0')v.append(span('delta','差额 '+delta));
+      if(counts?.get(cell.value)>0){
+        v.append(span('delta count',side+'多 '+counts.get(cell.value)+' 次'));
+        counts.delete(cell.value);
+      }
+      v.append(span('origin','行 '+cell.line+' · 列 '+cell.column));
+      node.append(v);
+    }
+    return node;
+  }
+  function compareFields(r,g,more,escape){
+    const all=details(r,g);
+    const both=g.a.length&&g.b.length;
+    const risky=new Set([...g.a,...g.b].flatMap(e=>e.issues.map(i=>i.key)));
+    let fields=both&&!more?all.filter(f=>f.changed||risky.has(f.key)||
+      (f.content&&!f.common&&[...f.source,...f.target].some(x=>x.value!==''))):all;
+    if(!fields.length)fields=all;
+    const view=block('table');
+    const heading=both?['核对字段','A　源表','B　目标表']:['原始字段',g.a.length?'A　源表':'B　目标表'];
+    view.append(row('head'+(both?'':' single'),heading));
+    const fragment=document.createDocumentFragment();
+    for(const f of fields){
+      const line=block('cells'+(both?'':' single')+(f.changed?' different':''));
+      line.append(fieldTitle(f));
+      const repeated=f.changed&&f.custom;
+      if(g.a.length)line.append(addValues(f.source,escape,null,repeated?f.target:null,'源表'));
+      if(g.b.length)line.append(addValues(f.target,escape,f.delta,repeated?f.source:null,'目标表'));
+      fragment.append(line);
+    }
+    view.append(fragment);
+    return {view,hidden:all.length-fields.length,count:fields.length,total:all.length};
+  }
+  function rawRow(side,entry,table,escape){
+    const details=el('details'), summary=el('summary');
+    const badge=span(side==='A'?'letter':'letter b',side);
+    summary.append(badge,'　起始行 '+entry.line+'　'+showText(entry.name||'未提供名称')+'　·　'+kindName[entry.kind]);
+    details.append(summary);
+    details.addEventListener('toggle',()=>{
+      if(!details.open||details.childElementCount!==1)return;
+      const t=block('table');
+      for(const [key,indices] of table.sheet.columns){
+        const line=block('cells single');
+        line.append(fieldTitle({key,title:label(key)}),
+          addValues(indices.map(i=>({value:entry.cells[i],column:i+1,line:entry.line})),escape));
+        t.append(line);
+      }
+      details.append(t);
+    });
+    return details;
+  }
+  function expandGroup(r,g,escape){
+    const node=block(''),a=g.a.length,total=a+g.b.length;
+    let start=0;
+    function draw(){
+      node.replaceChildren();
+      for(let k=start;k<Math.min(total,start+20);k++){
+        node.append(k<a?rawRow('A',g.a[k],r.left,escape):rawRow('B',g.b[k-a],r.right,escape));
+      }
+      if(total>20){
+        const bar=block('pager'),prev=button('前 20 条','text',()=>{start-=20;draw();}),
+          next=button('后 20 条','text',()=>{start+=20;draw();});
+        prev.disabled=!start;next.disabled=start+20>=total;
+        bar.append(prev,span('',(start+1)+'–'+Math.min(total,start+20)+' / '+total),next);
+        node.append(bar);
+      }
+    }
+    draw();return node;
+  }
+  function notices(r,g){
+    const out=document.createDocumentFragment();
+    const hints={
+      duplicate:'引用号重复。下列记录不作自动配对，请逐条展开核实。',
+      incompatible:'同一引用的地址分别指向物品与位置。已隔离，未比较字段。',
+      bad:'引用号无效。请在源端核对并保留一套稳定的引用号。',
+      left:'这个引用只在源表出现。请核对目标表筛选范围和引用号是否沿用。',
+      right:'这个引用只在目标表出现。请核对是否换号，不能据此判定新增实物。',
+      limited:'两侧只有引用可比，没有共同内容列。'
+    };
+    if(hints[g.status])out.append(block('info',hints[g.status]));
+    if(g.unverified)out.append(block('warning',g.unverified+' 个字段有值，但另一侧没有该列。请核实导出范围，未计入变化字段。'));
+    const notes=[];
+    for(const [side,entries] of [['源表',g.a],['目标表',g.b]]){
+      for(const entry of entries)for(const issue of entry.issues){
+        if(issue.key===REF&&g.status==='duplicate')continue;
+        notes.push(side+'第 '+entry.line+' 行 · '+(issue.key===PARENT?'父级 '+showText(entry.parent)+'　':'')+issue.note);
+      }
+    }
+    if(notes.length){
+      const box=block('warning');
+      for(const n of notes.slice(0,5))box.append(block('',n));
+      if(notes.length>5)box.append(block('','另有 '+(notes.length-5)+' 条提醒，可导出逐行清单查看。'));
+      out.append(box);
+    }
+    if(g.status==='same'&&!g.risk)out.append(block('info','共同内容列未发现差异。已忽略网址变化、同名自定义值的排列和数量的书写格式。'));
+    return out;
+  }
+  function scope(r){
+    const node=block('table');
+    node.append(row('head',['字段 / 规则','源表列号','目标列号']));
+    function value(sheet,ids,key){
+      if(!sheet)return '未选择';
+      const indices=ids.map(i=>i+1).join('、');
+      if(!indices)return '无此列';
+      const name=sheet.headers[ids[0]];
+      return indices+(name!==key?' · '+name:'');
+    }
+    for(const f of r.fields){
+      const line=block('cells'+(f.changedSchema?' different':''));
+      const heading=fieldTitle(f);
+      const rule=f.key===REF?'原文匹配':f.key===URL?'仅提示类型':f.key===QTY?'十进制数':
+        f.custom?'非空值与次数':'按原文';
+      heading.append(block('muted',rule));
+      line.append(heading,block('',value(r.left.sheet,f.l,f.key)),block('',value(r.right?.sheet,f.r,f.key)));
+      node.append(line);
+    }
+    return node;
+  }
+  root.LedgerDisplay={el,block,span,button,showText,scope,notices,expandGroup,compareFields};
+})(globalThis);
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const S=LedgerSheet,C=LedgerCompare,R=LedgerReview,V=LedgerDisplay;
+  const {el,block,span,button,showText}=V;
+  const $=id=>document.getElementById(id);
+  const pageSize=10;
+  const labels={all:'全部分组',changed:'值有变化',left:'仅源表',right:'仅目标',attention:'待辨认',same:'共列相同',
+    ready:'引用唯一',bad:'无效引用',duplicate:'重复引用'};
+  const uncertain=new Set(['duplicate','bad','incompatible','limited']);
+  const fixed=['previous','next','memo','escaped','filter','search','share','clear','schemaButton','reset'];
+  let data=null, pair=null, originals=[null,null],marks=new Map(), dirty=false;
+  let selected=null, category='all', matches=[], start=0, more=false;
+  let ticket=0, draft=[], busy=false, importing=false;
+  const small=()=>matchMedia('(max-width:900px)').matches;
+  function setText(id,value){$(id).textContent=value;}
+  function statusLine(){
+    const total=marks.size;
+    let seen=0,follow=0;
+    for(const v of marks.values()){if(v.state==='seen')seen++;if(v.state==='follow')follow++;}
+    const noted=total-seen-follow;
+    setText('progress',total?'已看过 '+seen+' 组，需跟进 '+follow+' 组'+(noted?'，仅备注 '+noted+' 组':'')+
+      (dirty?' · 修改尚未确认保存':''):'意见只在本页保存，离开前请导出进度。');
+  }
+  function categoryCounts(){
+    const x=data.counts;
+    return {...x,all:data.groups.length,attention:x.bad+x.duplicate+x.incompatible+x.limited};
+  }
+  function stats(){
+    const counts=categoryCounts();
+    const keys=data.right?['all','changed','left','right','attention','same']:['all','ready','bad','duplicate'];
+    $('stats').replaceChildren();
+    for(const key of keys){
+      const b=button('','stat '+key,()=>{
+        category=key;pickFilter();stats();
+        $('stats').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      });
+      b.dataset.filter=key;
+      b.setAttribute('aria-pressed',String(category===key));
+      b.append(span('',labels[key]),el('b','',counts[key]));
+      $('stats').append(b);
+    }
+  }
+  function meta(sample){
+    const r=data,dual=!!r.right;
+    $('demo').hidden=!sample;
+    setText('heading',dual?'库存迁移复核':'源表引用预检');
+    setText('overview',dual?'按引用号配对 '+r.paired+' 组，核对 '+r.common.length+' 个共同字段。仅核对表内数据。':
+      '检查空号、重号和父级关系。再次选择文件，加入目标表即可比对。');
+    setText('sourceName',originals[0].file.name);setText('sourceRows',r.left.entries.length+' 行');
+    setText('targetName',originals[1]?.file.name||'');setText('targetRows',dual?r.right.entries.length+' 行':'');
+    $('second').hidden=$('direction').hidden=!dual;
+    const changes=r.fields.filter(f=>f.changedSchema);
+    const missing=r.fields.filter(f=>f.content&&!f.common);
+    setText('schemaButton','核对范围'+(changes.length?' ('+changes.length+')':'')+' ↗');
+    const messages=[];
+    if(!r.groups.length)messages.push('所选文件只有表头，没有数据行。');
+    else if(dual&&!r.paired)messages.push('没有可配对的唯一引用。只显示各表记录，不判定缺失或新增。请核实是否沿用了同一套引用号。');
+    else if(dual&&!r.common.length)messages.push('没有共同内容字段，只能核对引用。');
+    if(dual&&missing.length)messages.push(missing.length+' 个内容字段只在一侧有列，不能对比。请查看核对范围。');
+    if(dual&&originals[0].hash===originals[1].hash)messages.push('两个输入内容完全相同，请确认没有重复选择同一文件。');
+    if(!dual&&r.counts.bad)messages.push('存在无效引用。请先备份，在源端核对引用或补号后重新导出。');
+    if(!dual&&r.counts.duplicate)messages.push('有 '+r.counts.duplicate+' 个重复引用，请保留原始记录，逐项核实。');
+    if(!dual&&r.flagged)messages.push('有提醒的分组共 '+r.flagged+' 个，可在列表选择「有提醒」。');
+    setText('alert',messages.join('　'));$('alert').hidden=!messages.length;
+    stats();
+  }
+  function statusFits(g){
+    const tag=$('filter').value;
+    return tag==='risk'?g.risk:tag==='all'||(marks.get(g.id)?.state||'todo')===tag;
+  }
+  function visible(g){
+    const q=$('search').value.trim().toLowerCase();
+    if(category==='attention'?!uncertain.has(g.status):category!=='all'&&g.status!==category)return false;
+    if(!statusFits(g))return false;
+    const contains=s=>(s||'').toLowerCase().includes(q);
+    function has(rows,table){
+      const col=table?.sheet.columns.get('HB.notes')?.[0];
+      return rows.some(e=>contains(e.name)||(col!==undefined&&contains(e.cells[col])));
+    }
+    return !q||contains(g.ref)||contains(marks.get(g.id)?.note)||has(g.a,data.left)||has(g.b,data.right);
+  }
+  function pickFilter(){
+    matches=data?data.groups.filter(visible):[];
+    selected=matches[0]||null;more=false;start=0;
+    list();detail();
+  }
+  function reset(){
+    category='all';$('search').value='';$('filter').value='all';$('escaped').checked=false;
+    if(data)stats();
+    pickFilter();
+  }
+  function change(g,scroll=true){
+    if(!g)return;
+    const i=matches.indexOf(g);if(i<0)return;
+    selected=g;start=Math.floor(i/pageSize)*pageSize;more=false;
+    list();detail();
+    if(scroll&&small()){
+      $('detail').focus({preventScroll:true});
+      $('detail').scrollIntoView({block:'start'});
+    }else if(!scroll||!small()){
+      $('rows').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+    }
+    if(!small()&&document.activeElement===document.body){
+      $('rows').querySelector('[aria-current=true]')?.focus({preventScroll:true});
+    }
+  }
+  function list(){
+    const rows=$('rows');rows.replaceChildren();
+    setText('shown',matches.length+' 组'+(category==='all'?'':' · '+labels[category]));
+    $('pager').hidden=matches.length<=pageSize;
+    if(!matches.length){
+      rows.append(block('empty',data?'没有匹配项。':'请先选择文件。'));
+      return;
+    }
+    setText('page',(Math.floor(start/pageSize)+1)+' / '+Math.ceil(matches.length/pageSize));
+    $('prevPage').disabled=start===0;
+    $('nextPage').disabled=start+pageSize>=matches.length;
+    for(const g of matches.slice(start,start+pageSize)){
+      const mark=marks.get(g.id), tag=mark?.state;
+      const b=button('','record',()=>change(g,true));
+      b.dataset.id=g.id;b.setAttribute('aria-current',String(g===selected));
+      const left=block('grow'), head=block('name',showText(g.name||'未提供名称'));
+      const caption=block('ref',g.ref?'# '+showText(g.ref):'未填引用号');
+      if(g.risk&&!uncertain.has(g.status))caption.append(span('flag','有提醒'));
+      if(tag&&tag!=='todo')caption.append(span('flag',R.states[tag]));
+      else if(mark?.note)caption.append(span('flag','有备注'));
+      left.append(head,caption);
+      const badge=span('badge '+g.status,C.names[g.status]);
+      b.append(left,badge);
+      rows.append(b);
+    }
+  }
+  function redrawFields(){
+    const g=selected;
+    if(!g)return;
+    const escape=$('escaped').checked;
+    const grouped=g.status==='duplicate'||g.status==='incompatible';
+    if(grouped){
+      $('more').hidden=true;
+      setText('fieldCount','原始记录 · '+(g.a.length+g.b.length)+' 条');
+      $('diff').replaceChildren(V.expandGroup(data,g,escape));
+    }else{
+      const out=V.compareFields(data,g,more,escape);
+      $('diff').replaceChildren(out.view);
+      $('more').hidden=!more&&!out.hidden;
+      setText('more',more?'收起相同列':'全部列 ('+out.total+')');
+      setText('fieldCount',g.changes?'变化字段 · '+g.changes+' 项':(g.a.length&&g.b.length?'字段对照':'记录原文'));
+    }
+  }
+  function detail(){
+    const g=selected;
+    for(const id of ['notes','diff'])$(id).replaceChildren();
+    $('memo').setCustomValidity('');
+    for(const node of document.querySelectorAll('#detail > :not(#blank)'))node.hidden=!g;
+    $('blank').hidden=!!g;
+    if(!g){
+      $('memo').value='';
+      for(const id of ['title','subtitle','badge','position','fieldCount','progress'])setText(id,'');
+      setText('blank',data?'当前范围内没有匹配的分组。':'选择源表进行预检，或选择两份表进行对照。');
+      return;
+    }
+    const i=matches.indexOf(g);
+    setText('title',showText(g.name||'未提供名称'));
+    setText('badge',C.names[g.status]);$('badge').className='badge '+g.status;
+    const info=['引用 '+(g.ref?showText(g.ref):'未填写')];
+    for(const [side,records] of [['源表',g.a],['目标表',g.b]])if(records.length){
+      info.push(side+(records.length===1?'起始行 '+records[0].line:' '+records.length+' 条'));
+    }
+    setText('subtitle',info.join('　·　'));
+    setText('position',(i+1)+' / '+matches.length);
+    $('previous').disabled=i<=0;$('next').disabled=i>=matches.length-1;
+    $('notes').append(V.notices(data,g));
+    redrawFields();
+    $('memo').value=marks.get(g.id)?.note||'';
+    reflect();
+  }
+  function reflect(){
+    const state=marks.get(selected.id)?.state||'todo';
+    for(const b of document.querySelectorAll('[data-mark]'))b.setAttribute('aria-pressed',String(b.dataset.mark===state));
+    statusLine();
+  }
+  function edit(state){
+    if(!selected)return;
+    const memo=$('memo');
+    if(!R.valid(memo.value)){
+      memo.value=marks.get(selected.id)?.note||'';
+      memo.setCustomValidity('备注含无法保存的控制字符，已保留原有意见');
+      memo.reportValidity();return;
+    }
+    memo.setCustomValidity('');
+    R.edit(marks,selected.id,state,memo.value,data.groups.length);dirty=true;
+    // Keep edits attached to the current row when they would remove it from a filter.
+    if(!statusFits(selected))$('filter').value='all';
+    if(!visible(selected))$('search').value='';
+    matches=data.groups.filter(visible);
+    start=Math.floor(matches.indexOf(selected)/pageSize)*pageSize;
+    list();reflect();
+    setText('position',(matches.indexOf(selected)+1)+' / '+matches.length);
+    $('previous').disabled=matches[0]===selected;$('next').disabled=matches.at(-1)===selected;
+  }
+  function schema(){
+    const parts=['行号为记录起始行，列号从 1 开始。同名字段按非空值及出现次数比较。'];
+    for(const [role,table] of [['源表',data.left],['目标表',data.right]])if(table){
+      const kinds={item:0,location:0,unknown:0};
+      for(const e of table.entries)kinds[e.kind]++;
+      parts.push(role+'为 '+(table.sheet.delimiter===','?'CSV':'TSV')+'，物品 '+kinds.item+' 行，位置 '+kinds.location+' 行，类型未识别 '+kinds.unknown+' 行。');
+    }
+    if(data.right)parts.push('有底色的行表示列数或表头不同。只有一侧存在的字段不判断值变化。');
+    setText('schemaIntro',parts.join(' '));
+    $('schema').replaceChildren(V.scope(data));
+    $('schemaBox').showModal();
+  }
+  function on(id,fn){$(id).addEventListener('click',fn);}
+  on('guide',()=>$('guideBox').showModal());on('schemaButton',schema);
+  on('previous',()=>change(matches[matches.indexOf(selected)-1]));
+  on('next',()=>change(matches[matches.indexOf(selected)+1]));
+  on('prevPage',()=>change(matches[start-pageSize],false));
+  on('nextPage',()=>change(matches[start+pageSize],false));
+  on('toList',()=>$('list').scrollIntoView({block:'start'}));
+  $('search').addEventListener('input',pickFilter);$('filter').addEventListener('change',pickFilter);
+  on('reset',reset);on('more',()=>{more=!more;redrawFields();});
+  $('escaped').addEventListener('change',redrawFields);
+  $('memo').addEventListener('input',()=>edit(marks.get(selected?.id)?.state||'todo'));
+  for(const b of document.querySelectorAll('[data-mark]'))b.addEventListener('click',()=>edit(b.dataset.mark));
+  // Invalidate reads before dialog.close(). Its native close event runs on a later task.
+  function dismiss(box){
+    if(!box.open)return;
+    if(box===$('loadBox')){
+      ++ticket;draft=[];$('slots').replaceChildren();setText('loadError','');loading(false);
+    }else if(box===$('shareBox')){
+      ++ticket;toggleImport(false);$('restoreFile').value='';$('savedHere').hidden=true;
+    }
+    box.close();
+  }
+  for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>dismiss(b.closest('dialog')));
+  for(const box of document.querySelectorAll('dialog'))box.addEventListener('cancel',e=>{
+    e.preventDefault();dismiss(box);
+  });
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+  function enabled(yes){
+    for(const id of fixed)$(id).disabled=!yes;
+  }
+  function fake(){
+    return ['source','target'].map((key,i)=>({
+      file:new File([LedgerSample[key]],i?'迁移后.csv':'迁移前.csv',{type:'text/csv'}),choice:'auto'
+    }));
+  }
+  function renderSlots(){
+    const wrap=$('slots');wrap.replaceChildren();
+    draft.forEach((item,i)=>{
+      const name=i?'目标表（可选）':'源表（必选）';
+      const shell=block('slot'),top=block('slotHeader'),desc=el('strong','',(i?'B　':'A　')+name);
+      const choose=el('select');choose.id='delimiter'+i;choose.setAttribute('aria-label',name+'分隔符');
+      for(const [key,caption] of [['auto','自动识别'],[',','逗号 CSV'],['\t','制表符 TSV']]){
+        const o=el('option','',caption);o.value=key;choose.append(o);
+      }
+      choose.value=item.choice;
+      choose.addEventListener('change',()=>{item.choice=choose.value;setText('loadError','');});
+      top.append(desc,choose);shell.append(top);
+      const row=block('row'),input=el('input'),summary=el('p');
+      input.type='file';input.accept='.csv,.tsv,.txt';input.id='file'+i;input.setAttribute('aria-label',name);
+      const remove=button('移除','text',()=>{item.file=null;input.value='';refresh();});
+      function refresh(){
+        summary.textContent=item.file?'已选用 '+showText(item.file.name):'';
+        summary.hidden=remove.hidden=!item.file;
+        $('swap').disabled=!draft[0].file||!draft[1].file;
+        setText('loadError','');
+      }
+      input.addEventListener('change',()=>{
+        if(input.files[0])item.file=input.files[0];
+        refresh();
+      });
+      row.append(input,remove);shell.append(row,summary);wrap.append(shell);
+      refresh();
+    });
+  }
+  function open(){
+    draft=originals.map(f=>f&&$('demo').hidden?{file:f.file,choice:f.choice}:{file:null,choice:'auto'});
+    $('replaceWarning').hidden=!dirty&&!marks.size;
+    $('discard').checked=false;
+    renderSlots();
+    $('loadBox').showModal();
+  }
+  function loading(active){
+    busy=active;
+    for(const b of $('loadBox').querySelectorAll('input,select,button:not([data-close]):not(#swap)'))b.disabled=active;
+    $('swap').disabled=active||!draft[0]?.file||!draft[1]?.file;
+    $('open').disabled=active;
+    setText('apply',active?'读取中…':'开始核对');
+  }
+  async function read(item,side){
+    if(!item.file)return null;
+    try{
+      if(item.file.size>8*1024*1024)throw Error('文件超过 8 MiB');
+      const text=S.decode(await item.file.arrayBuffer());
+      const sheet=S.parse(text,item.choice);
+      const hash=await R.fingerprint(text,sheet.delimiter);
+      return {...item,sheet,hash};
+    }catch(err){throw Error(side+' · '+err.message);}
+  }
+  async function load(sample,initial=false){
+    if(busy)return;
+    if(!initial&&!$('replaceWarning').hidden&&!$('discard').checked){
+      setText('loadError','请先导出需要保留的进度，再勾选同意替换。');return;
+    }
+    const requested=sample?fake():draft;
+    if(!requested[0].file){setText('loadError','请先选择一份源表。');return;}
+    const id=++ticket;
+    loading(true);setText('loadError','');
+    try{
+      const a=await read(requested[0],'源表');
+      if(id!==ticket||(!initial&&!$('loadBox').open))return;
+      const b=await read(requested[1],'目标表');
+      if(id!==ticket||(!initial&&!$('loadBox').open))return;
+      const result=C.compare(a.sheet,b?.sheet);
+      originals=[a,b];
+      data=result;pair={source:a.hash,target:b?.hash??null,size:result.groups.length};
+      marks=new Map();dirty=false;
+      enabled(true);
+      prune();
+      meta(sample);reset();
+      if($('loadBox').open)dismiss($('loadBox'));
+    }catch(err){
+      if(id!==ticket)return;
+      if(initial){
+        enabled(false);reset();$('alert').hidden=false;
+        setText('alert','示例无法打开。'+err.message);
+      }else setText('loadError',err.message+'。保留当前工作。');
+    }finally{if(id===ticket)loading(false);}
+  }
+  function prune(){
+    $('schema').replaceChildren();setText('schemaIntro','');
+    setText('shareStatus','');setText('coverage','');
+    $('restoreFile').value='';$('memo').setCustomValidity('');
+  }
+  function clear(){
+    ++ticket;data=pair=null;originals=[null,null];marks=new Map();dirty=false;
+    prune();enabled(false);reset();
+    $('demo').hidden=$('alert').hidden=$('second').hidden=$('direction').hidden=true;
+    setText('heading','库存迁移复核');setText('overview','本页已清空。重新选择文件或载入示例即可开始。');
+    for(const id of ['sourceRows','targetRows','targetName','alert'])setText(id,'');
+    setText('sourceName','未选择源表');setText('schemaButton','核对范围');
+    $('stats').replaceChildren();$('confirmBox').close();
+    $('open').focus();
+  }
+  on('open',open);
+  on('swap',()=>{draft.reverse();renderSlots();});
+  on('sample',()=>load(true));on('apply',()=>load(false));
+  on('clear',()=>$('confirmBox').showModal());on('erase',clear);
+  function download(body,type,name){
+    const url=URL.createObjectURL(new Blob([body],{type}));
+    const link=el('a');link.href=url;link.download=name;
+    try{document.body.append(link);link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  }
+  function shareStatus(message,bad=false){
+    $('shareStatus').classList.toggle('error',bad);setText('shareStatus',message);
+  }
+  function coverage(){
+    const n=data.left.entries.length+(data.right?.entries.length||0);
+    setText('coverage','清单覆盖全部 '+data.groups.length+' 组、'+n+' 条记录，含 '+marks.size+' 组人工意见，不受筛选影响。');
+  }
+  function exportNow(isProgress){
+    if(!data||importing)return;
+    try{
+      if(isProgress){
+        download(R.write(pair,marks),'application/json','双册-复核进度.json');
+        $('savedHere').hidden=!dirty;
+      }else download(R.exportCSV(data,marks),'text/csv;charset=utf-8','双册-逐行清单.csv');
+      shareStatus('已发起下载，请核实文件已保存。');
+    }catch(err){shareStatus(err.message,true);}
+  }
+  function toggleImport(active){
+    importing=active;
+    for(const name of ['csv','save','restore'])$(name).disabled=active;
+  }
+  async function importNow(){
+    const file=$('restoreFile').files[0];$('restoreFile').value='';
+    if(!file||!data||importing)return;
+    const id=++ticket;
+    toggleImport(true);
+    $('savedHere').hidden=true;
+    try{
+      if(file.size>R.LIMIT)throw Error('进度单超过 32 MiB');
+      const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if(id!==ticket||!$('shareBox').open)return;
+      const updated=R.merge(raw,pair,marks);
+      const added=updated.size-marks.size;
+      if(added){
+        marks=updated;dirty=true;reset();coverage();
+      }
+      shareStatus('已合并 '+added+' 组新意见，未覆盖已有内容。');
+    }catch(err){if(id===ticket)shareStatus(err.message,true);}
+    finally{if(id===ticket)toggleImport(false);}
+  }
+  on('share',()=>{coverage();shareStatus('');$('shareBox').showModal();});
+  on('savedHere',()=>{
+    dirty=false;statusLine();$('savedHere').hidden=true;
+    shareStatus('已确认保存。后续修改仍会提醒。');
+  });
+  on('csv',()=>exportNow(false));on('save',()=>exportNow(true));
+  on('restore',()=>$('restoreFile').click());
+  $('restoreFile').addEventListener('change',importNow);
+  enabled(false);load(true,true);
+})();
+
+</script>
+</body>
+</html>
+<!--
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 phonru
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+-->
